@@ -140,4 +140,10 @@ background-color: #00d8bb;
 .category-btn {
     font-size: 35;
     color: #5bffe9;
+    background-color: #121212;
+    border:#121212;
+}
+
+.category-btn:hover {
+    color: #00e2c4;
 }

@@ -102,8 +102,7 @@ const items = [
 ]
 
 
-btn.addEventListener("click", function () {
-});
+
 
 //make 1 html card, comment it out
 //select the container
@@ -125,16 +124,19 @@ function inject(item) {
         <button id="btn" class="card-btn">Add to cart</button>
       </div> `,
   );
-    const buttons = document.querySelectorAll("button");
+}
+
+
+
+
+const buttons = document.querySelectorAll("button");
 console.log(buttons);
 buttons.forEach((button) =>
 button.addEventListener("click", function (event) {
   console.log(event.target.closest(".card").getAttribute("data-item"));
 }),
-);
-
-}
-
+)
+btn.addEventListener("click", function () {});
 const cart = []
 
 function addcart(item) {
@@ -161,9 +163,7 @@ addcart(items[6])
 addtotalprice()
 /* removecart(items[3]) */
 
-for(let i = 0; i<=20; i++){
-inject(items[i])
-}
+items.forEach(inject)
 console.log(i)
 console.log(cart)
 console.log(totalprice)
