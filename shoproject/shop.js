@@ -136,7 +136,20 @@ button.addEventListener("click", function (event) {
   console.log(event.target.closest(".card").getAttribute("data-item"));
 }),
 )
-btn.addEventListener("click", function () {});
+//Since your product buttons are created dynamically inside inject(), selecting a .card-btn 
+// before items.forEach(inject) runs won’t find one. You don’t need a btn variable here—use a click listener 
+// on the container instead. In shop.js, remove the undefined btn.addEventListener(...) and replace the later buttons listener with:
+const container = document.querySelector(".container");
+container.addEventListener("click", function (event) {
+  const button = event.target.closest(".card-btn");
+  if (!button) return;
+
+  const card = button.closest(".card");
+  console.log(card.dataset.item);
+});
+//This handles clicks on product buttons, including ones added later, and ignores your category buttons.
+
+
 const cart = []
 
 function addcart(item) {
