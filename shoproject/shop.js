@@ -122,9 +122,18 @@ function inject(item) {
         <img class= "card-img" src="${item.name}.png" alt="" />
         <p> $${item.price}</p>
         <button id="btn" class="card-btn">Add to cart</button>
+        <button class="cart"> <img class= "cart-img" src="cart.png" alt=""/> Your Cart: (${cart.length} items) $${totalprice}</button>
       </div> `,
   );
 }
+
+/* function cart(s) {
+    const container = document.querySelector(".hero-content");
+  container.insertAdjacentHTML(
+    "beforeend",
+    `<button class="cart"> <img class= "cart-img" src="cart.png" alt=""/> Your Cart: ${s}</button>`
+  );
+} */
 
 
 
@@ -168,11 +177,11 @@ for(let i = 0; i<cart.length; i++) {
 }
 /* 
 console.log(items[7].item) */
-addcart(items[5])
-addcart(items[3])
-addcart(items[2])
 addcart(items[1])
-addcart(items[6])
+addcart(items[1])
+addcart(items[1])
+addcart(items[1])
+addcart(items[1])
 addtotalprice()
 /* removecart(items[3]) */
 
@@ -180,6 +189,7 @@ items.forEach(inject)
 console.log(i)
 console.log(cart)
 console.log(totalprice)
+cart(5)
 
 
 
